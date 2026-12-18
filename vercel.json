@@ -1,5 +1,6 @@
 {
   "redirects": [
-    { "source": "/talks/mxtw-2026", "destination": "/talks/mxtw-2026/", "permanent": true }
+    { "source": "/talks/mxtw-2026", "destination": "/talks/mxtw-2026/", "permanent": true },
+    { "source": "/Alejandro-krasovsky-Resume-2024.pdf", "destination": "/Alejandro-Krasovsky-Resume.pdf", "permanent": false }
   ]
 }
