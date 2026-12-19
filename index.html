@@ -3,631 +3,345 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alejandro Krasovsky // AI agents in production</title>
-  <meta name="description" content="I build AI agents that run in production, and I write and speak about how. Talks at Mexico Tech Week 2025 and 2026 and at AI/IA CDMX. Based in Mexico City." />
+  <title>Alejandro Krasovsky · AI agents in production</title>
+  <meta name="description" content="I build AI agents that run in production. I write and speak about how to make them safe and reliable. Based in Mexico City." />
   <meta name="author" content="Alejandro Krasovsky" />
   <link rel="canonical" href="https://www.alejandrokrasovsky.com/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Alejandro Krasovsky // AI agents in production" />
-  <meta property="og:description" content="I build AI agents that run in production, and I write and speak about how." />
+  <meta property="og:title" content="Alejandro Krasovsky · AI agents in production" />
+  <meta property="og:description" content="I build AI agents that run in production. I write and speak about how to make them safe and reliable." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.alejandrokrasovsky.com/" />
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23111%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2270%22 font-size=%2250%22 font-weight=%22700%22 fill=%22%2300ffff%22 text-anchor=%22middle%22 font-family=%22monospace%22>AK</text></svg>" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-
+  <meta name="theme-color" content="#F3EEE4" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" href="fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="index.css" />
 </head>
-<body>
-  <!-- Scanline overlay -->
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <!-- Skip to content -->
+<body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" />
+    </symbol>
+  </svg>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-      <a href="/" class="nav-logo">AK<span class="blink">_</span></a>
-      <div class="nav-links" id="nav-links">
+    <nav class="wrap" aria-label="Main navigation">
+      <a href="#top" class="wordmark" aria-label="alejandrok, back to top">alejandrok</a>
+      <div class="nav-links">
         <a href="#work">Work</a>
         <a href="#talks">Talks</a>
         <a href="#writing">Writing</a>
         <a href="#about">About</a>
-        <a href="#contact" class="nav-cta">Contact</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a href="#contact" class="nav-contact">Contact <svg class="arrow down" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-label">&gt; AI AGENTS IN PRODUCTION<span class="blink">_</span></div>
-        <h1 class="hero-name glitch" data-text="Alejandro Krasovsky">Alejandro Krasovsky</h1>
-        <p class="hero-subtitle">
-          I build AI agents that run in production.
-          <br />I write and speak about what holds up once real users arrive.
-        </p>
-        <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">&lsqb; See the work &rsqb;</a>
-          <a href="#talks" class="btn btn-outline">&lsqb; Watch a talk &rsqb;</a>
-        </div>
-        <div class="hero-social">
-          <a href="https://github.com/alejandrok93" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="https://linkedin.com/in/alejandrokrasovsky" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:alejandrok93@gmail.com" aria-label="Email">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </a>
-        </div>
-        <div class="scroll-indicator" aria-hidden="true">
-          <span>SCROLL</span>
-          <div class="scroll-arrow">&#9660;</div>
-        </div>
+    <section class="hero wrap" aria-labelledby="name">
+      <p class="byline mono">Senior software engineer <span aria-hidden="true">/</span> Mexico City</p>
+      <h1 id="name">Alejandro<br /> Krasovsky</h1>
+      <img class="portrait" src="alejandro-ai-photoshoot.jpeg" alt="Alejandro Krasovsky" width="896" height="1088" fetchpriority="high" />
+      <div class="intro">
+        <p>I build AI agents that run in production.</p>
+        <p>I write and speak about how to make them <mark>safe and reliable.</mark></p>
+      </div>
+      <div class="actions">
+        <a href="#work" class="button">See the work <svg class="arrow down" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+        <a href="#recording" class="play"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M8 5.8 14.5 10 8 14.2Z" fill="currentColor"/></svg>Watch a talk</a>
       </div>
     </section>
 
-    <!-- ==================== PROOF ==================== -->
-    <div class="proof-strip" aria-label="Speaking record">
-      <ul class="proof-items">
-        <li><strong>Mexico Tech Week</strong> 2025 &amp; 2026</li>
-        <li><strong>AI/IA CDMX</strong> meetup</li>
-        <li><strong>135</strong> workshop attendees</li>
-        <li><strong>185</strong> registrants surveyed</li>
+    <section id="work" class="dark section" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="work-title">Selected work</h2>
+          <p>Since 2025, I’ve worked on AI agents for law firms as part of the Merlin AI team at Lawmatics.</p>
+        </header>
+
+        <details class="project" open>
+          <summary>
+            <span class="project-name">Engage AI</span>
+            <span class="project-description">Autonomous outreach agents for law firms</span>
+            <span class="project-year mono">2026</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-content">
+            <div>
+              <p>
+                Law firms configure these agents to text new leads around the clock in the firm’s own voice. An
+                agent can <em>qualify</em> the lead, <em>collect</em> missing case details, or <em>book</em>
+                a consultation. I built the scheduling and data collection agents, along with the tools
+                we use to simulate and evaluate conversations before an agent reaches a real lead.
+              </p>
+              <ul class="outcomes">
+                <li>Agents save answers to the firm’s matter and contact records.</li>
+                <li>A simulated lead and an AI judge help catch regressions.</li>
+                <li>We’re extending the agents from SMS to phone calls.</li>
+              </ul>
+              <p class="stack mono">TypeScript · Mastra · MCP · Ruby on Rails · React · Evals</p>
+            </div>
+            <figure class="trace">
+              <figcaption>
+                <span class="mono">Simulated conversation</span>
+                Should the agent still send the reminder?
+              </figcaption>
+              <ol>
+                <li><time class="mono" datetime="09:58">09:58</time> <span>The agent schedules a text to confirm tomorrow’s appointment.</span></li>
+                <li><time class="mono" datetime="09:59"><mark>09:59</mark></time> <span>“Yes, I’ll be there.”</span></li>
+                <li><time class="mono" datetime="10:00">10:00</time> <span>The system checks for new replies and skips the reminder.</span></li>
+              </ol>
+            </figure>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project-name">Merlin Copilot</span>
+            <span class="project-description">A conversational assistant for live firm data</span>
+            <span class="project-year mono">2026</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-content">
+            <div>
+              <p>
+                Copilot answers questions about live firm data, runs reports and builds forms and
+                automations from plain-language requests. I worked on the MCP tools that enforce
+                each user’s permissions and on the sandbox where the agent runs code for more
+                complex analysis.
+              </p>
+              <p class="stack mono">TypeScript · MCP · GraphQL · Ruby on Rails · LLMs</p>
+            </div>
+            <div>
+              <ul class="outcomes">
+                <li>Agent sees only what the signed-in user can see</li>
+                <li>Dozens of MCP tools over CRM, intake, and billing data</li>
+                <li>Sandboxed code execution for multi-step analysis</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project-name">QualifyAI</span>
+            <span class="project-description">Lead qualification for law firms</span>
+            <span class="project-year mono">2025</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-content">
+            <div>
+              <p>
+                I helped build an AI-powered lead scoring system with explainable confidence levels,
+                automated workflow triggers, and reporting dashboards for legal intake teams. Attorneys
+                can see <em>why</em> a lead scored high or low.
+              </p>
+              <p class="stack mono">Ruby on Rails · React · LLMs · PostgreSQL · AI Agents</p>
+            </div>
+            <div>
+              <ul class="outcomes">
+                <li>Reduced manual lead review time</li>
+                <li>Improved intake consistency across firms</li>
+                <li>Automated workflow routing by score</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project-name">Custom Dashboards</span>
+            <span class="project-description">Real-time legal data visualization</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-content">
+            <div>
+              <p>
+                I built a customizable dashboard system that lets law firms visualize business data
+                across their entire practice &mdash; intake pipelines, billing, marketing campaigns, and
+                client acquisition &mdash; all powered by <em>Elasticsearch</em> for fast, flexible
+                querying across millions of records.
+              </p>
+              <p class="stack mono">Ruby on Rails · React · Elasticsearch · PostgreSQL</p>
+            </div>
+            <div>
+              <ul class="outcomes">
+                <li>Centralized metrics across intake, CRM, billing &amp; marketing</li>
+                <li>Sub-second queries over millions of data points</li>
+                <li>Adopted across thousands of law firms</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project-name">Healthcare Mobile Platform</span>
+            <span class="project-description">5 apps · 6M+ users · zero critical incidents</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-content">
+            <div>
+              <p>
+                At PwC, I led a team of 12 engineers delivering five mobile apps for a major healthcare
+                provider. We built digital membership cards, provider search and care navigation for
+                iOS and Android.
+              </p>
+              <p class="stack mono">iOS · Android · Agile/Scrum · Enterprise Arch</p>
+            </div>
+            <div>
+              <ul class="outcomes">
+                <li>Shipped 5 apps to 6M+ users</li>
+                <li>Zero critical production incidents</li>
+                <li>Delivery process adopted by other teams</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="talks" class="section wrap" aria-labelledby="talks-title">
+      <header class="section-head">
+        <h2 id="talks-title">Talks</h2>
+        <a href="#contact" class="underlined">Invite me to speak <svg class="arrow down" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+      </header>
+
+      <ul class="record mono" aria-label="Speaking record">
+        <li>Mexico Tech Week 2025 &amp; 2026</li>
+        <li>AI/IA CDMX meetup</li>
+        <li>135 workshop attendees</li>
+        <li>185 registrants surveyed</li>
       </ul>
-    </div>
 
-    <!-- ==================== WORK ==================== -->
-    <section id="work" class="section">
-      <div class="container">
-        <h2 class="section-heading"><span class="accent">//</span> Work</h2>
-        <p class="section-desc">Since 2025: AI agents in production at Lawmatics, as part of the Merlin AI team.</p>
-
-        <div class="projects-list">
-          <!-- Project 1: Engage AI -->
-          <article class="project-card featured">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <span class="project-badge">&#9733; AI AGENTS &bull; 2026</span>
-                <h3 class="project-title">Engage AI</h3>
-                <p class="project-tagline">Autonomous Outreach Agents for Law Firms</p>
-              </div>
-              <div class="project-body">
-                <p>
-                  Agents that law firms configure to text new leads 24/7 in the firm's own voice.
-                  Each agent runs an observe &rarr; assess &rarr; act loop until it reaches its goal:
-                  <em>qualify</em> the lead, <em>collect</em> missing case details, or <em>book</em> a consultation.
-                  I built the scheduling and data-collection agents, plus the eval and simulation
-                  tooling that tests agent conversations before they reach a real lead.
-                </p>
-                <div class="project-outcomes">
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Three agent goals: qualification, data collection, scheduling</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Agents write collected answers back to the firm's matters &amp; contacts</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> LLM lead simulator + judge to regression-test conversations</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Extending from SMS to phone agents</div>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tags">
-                  <span>TypeScript</span>
-                  <span>Mastra</span>
-                  <span>MCP</span>
-                  <span>Ruby on Rails</span>
-                  <span>React</span>
-                  <span>Evals</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Merlin Copilot -->
-          <article class="project-card featured">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <span class="project-badge">&#9733; AI AGENTS &bull; 2026</span>
-                <h3 class="project-title">Merlin Copilot</h3>
-                <p class="project-tagline">A Conversational Assistant Over Live Firm Data</p>
-              </div>
-              <div class="project-body">
-                <p>
-                  An assistant inside Lawmatics: staff describe what they need in plain language,
-                  and Copilot answers from live firm data, runs reports, and builds forms and automations.
-                  I worked on the tool layer the agent calls &mdash; tenant-scoped MCP tools that
-                  respect each user's permissions &mdash; and on sandboxed code execution for analysis
-                  that a single tool call can't answer.
-                </p>
-                <div class="project-outcomes">
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Agent sees only what the signed-in user can see</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Dozens of MCP tools over CRM, intake, and billing data</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Sandboxed code execution for multi-step analysis</div>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tags">
-                  <span>TypeScript</span>
-                  <span>MCP</span>
-                  <span>GraphQL</span>
-                  <span>Ruby on Rails</span>
-                  <span>LLMs</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: QualifyAI -->
-          <article class="project-card featured">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <span class="project-badge">&#9733; AI AGENTS &bull; 2025</span>
-                <h3 class="project-title">QualifyAI</h3>
-                <p class="project-tagline">Intelligent Lead Qualification for Law Firms</p>
-              </div>
-              <div class="project-body">
-                <p>
-                  Helped build an AI-powered lead scoring system with explainable confidence levels,
-                  automated workflow triggers, and reporting dashboards for legal intake teams.
-                  Attorneys can see <em>why</em> a lead scored high or low &mdash; no black-box predictions.
-                </p>
-                <div class="project-outcomes">
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Reduced manual lead review time</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Improved intake consistency across firms</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Automated workflow routing by score</div>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tags">
-                  <span>Ruby on Rails</span>
-                  <span>React</span>
-                  <span>LLMs</span>
-                  <span>PostgreSQL</span>
-                  <span>AI Agents</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Custom Dashboards -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <h3 class="project-title">Custom Dashboards</h3>
-                <p class="project-tagline">Real-Time Legal Data Visualization</p>
-              </div>
-              <div class="project-body">
-                <p>
-                  Built a fully customizable dashboard system that lets law firms visualize
-                  business data across their entire practice &mdash; intake pipelines, billing,
-                  marketing campaigns, and client acquisition &mdash; all powered by
-                  <em>ElasticSearch</em> for fast, flexible querying across millions of records.
-                </p>
-                <div class="project-outcomes">
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Centralized metrics across intake, CRM, billing &amp; marketing</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Sub-second queries over millions of data points</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Adopted across thousands of law firms</div>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tags">
-                  <span>Ruby on Rails</span>
-                  <span>React</span>
-                  <span>ElasticSearch</span>
-                  <span>PostgreSQL</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 5: Healthcare Mobile Platform -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <h3 class="project-title">Healthcare Mobile Platform</h3>
-                <p class="project-tagline">5 Apps &bull; 6M+ Users &bull; Zero Critical Incidents</p>
-              </div>
-              <div class="project-body">
-                <p>
-                  Led a 12-person engineering team delivering five consumer-facing mobile apps
-                  for a major healthcare provider at PwC. Digital membership cards, provider search,
-                  care navigation &mdash; the whole suite, across iOS and Android.
-                </p>
-                <div class="project-outcomes">
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Shipped 5 apps to 6M+ users</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Zero critical production incidents</div>
-                  <div class="outcome"><span class="outcome-icon">&#9656;</span> Delivery process adopted by other teams</div>
-                </div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tags">
-                  <span>iOS</span>
-                  <span>Android</span>
-                  <span>Agile/Scrum</span>
-                  <span>Enterprise Arch</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TALKS ==================== -->
-    <section id="talks" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading"><span class="accent">//</span> Talks &amp; Speaking</h2>
-        <p class="section-desc">Sharing what I know with the community.</p>
-
-        <div class="video-feature">
-          <div class="video-embed">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/hG3YN_ZbNDY"
-              title="Mind the Loop: Empowering AI Agents to Reason, Decide, and Do"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-          </div>
-          <p class="video-caption">Mind the Loop, recorded at AI/IA CDMX, December 2025.</p>
-        </div>
-
-        <div class="talks-list">
-          <article class="talk-card">
-            <div class="talk-image">
-              <img src="img/talk-mxtw-2026.jpg" alt="Alejandro Krasovsky speaking at Mexico Tech Week 2026" loading="lazy" />
-            </div>
-            <div class="talk-info">
-              <div class="talk-meta">
-                <span class="talk-date">Oct 2026</span>
-                <span class="talk-location">Mexico City</span>
-              </div>
-              <h3 class="talk-title">Dale una computadora a tu agente: IA que escribe y ejecuta su propio c&oacute;digo</h3>
-              <p class="talk-event">Mexico Tech Week 2026 &mdash; Tech Town official programme, CDMX</p>
-              <p class="talk-desc">
-                Agents like Claude Code don't wait for a hand-written tool for every task &mdash;
-                they write code, run it, and retry. This talk covered how to give a production
-                agent that power safely: sandboxing without credentials or network, treating the
-                model as a fallible insider, breaking the lethal trifecta, and when to require
-                approval vs. when undo is enough. 50+ attendees.
-              </p>
-              <div class="talk-tags">
-                <span>AI Agents</span>
-                <span>Code Execution</span>
-                <span>Security</span>
-                <span>Talk</span>
-              </div>
-              <a href="talks/mxtw-2026/" target="_blank" rel="noopener" class="talk-link">&lsqb; Slides &rsqb;</a>
-              <a href="https://luma.com/mxtw-aea1518a" target="_blank" rel="noopener" class="talk-link">&lsqb; Event Details &rsqb;</a>
-            </div>
-          </article>
-
-          <article class="talk-card">
-            <div class="talk-image">
-              <img src="img/talk-mexico-tech-week.jpg" alt="Alejandro Krasovsky speaking at Mexico Tech Week" loading="lazy" />
-            </div>
-            <div class="talk-info">
-              <div class="talk-meta">
-                <span class="talk-date">Oct 2025</span>
-                <span class="talk-location">Mexico City</span>
-              </div>
-              <h3 class="talk-title">&iquest;C&oacute;mo construir Agentes de IA?</h3>
-              <p class="talk-event">Mexico Tech Week &mdash; The Pool, CDMX</p>
-              <p class="talk-desc">
-                Hands-on workshop on building AI agents in TypeScript using LLMs
-                and modern tooling. From simple agent implementations to functional
-                prototypes for real-world applications &mdash; assistants, chatbots,
-                and automation.
-              </p>
-              <div class="talk-tags">
-                <span>AI Agents</span>
-                <span>TypeScript</span>
-                <span>LLMs</span>
-                <span>Workshop</span>
-              </div>
-              <a href="https://luma.com/16f34tyc" target="_blank" rel="noopener" class="talk-link">&lsqb; Event Details &rsqb;</a>
-            </div>
-          </article>
-
-          <article class="talk-card">
-            <div class="talk-image">
-              <img src="img/talk-speaking-2.jpg" alt="Alejandro Krasovsky presenting at AI/IA CDMX meetup" loading="lazy" />
-            </div>
-            <div class="talk-info">
-              <div class="talk-meta">
-                <span class="talk-date">Dec 2025</span>
-                <span class="talk-location">Mexico City</span>
-              </div>
-              <h3 class="talk-title">Mind the Loop: Empowering AI Agents to Reason, Decide, and Do</h3>
-              <p class="talk-event">AI/IA CDMX &mdash; Casa Rafael Galv&aacute;n, Roma Norte</p>
-              <p class="talk-desc">
-                A deep dive into building AI agents that actually work in production.
-                Covered LLM fundamentals driving agent reasoning, when to use agents
-                vs. simpler alternatives, and frameworks for safely deploying them
-                in real-world applications.
-              </p>
-              <div class="talk-tags">
-                <span>AI Agents</span>
-                <span>LLMs</span>
-                <span>Production</span>
-                <span>Talk</span>
-              </div>
-              <a href="https://www.youtube.com/watch?v=hG3YN_ZbNDY" target="_blank" rel="noopener" class="talk-link">&lsqb; Watch Recording &rsqb;</a>
-              <a href="https://www.meetup.com/ai-cdmx/events/311724519/" target="_blank" rel="noopener" class="talk-link">&lsqb; Event Details &rsqb;</a>
-            </div>
-          </article>
-
-          <article class="talk-card">
-            <div class="talk-image-placeholder" aria-label="Talk photo placeholder">
-              <span class="placeholder-icon">&#9654;</span>
-              <span class="placeholder-label">PHOTO</span>
-            </div>
-            <div class="talk-info">
-              <div class="talk-meta">
-                <span class="talk-date">Coming Soon</span>
-                <span class="talk-location">Mexico City</span>
-              </div>
-              <h3 class="talk-title">More talks in the works</h3>
-              <p class="talk-event">Stay tuned</p>
-              <p class="talk-desc">
-                I'm always looking for opportunities to share knowledge and connect
-                with the dev community. If you want me to speak at your event,
-                <a href="#contact" class="hl-cyan">let me know</a>.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== WRITING ==================== -->
-    <section id="writing" class="section">
-      <div class="container">
-        <h2 class="section-heading"><span class="accent">//</span> Writing</h2>
-        <p class="section-desc">
-          C&oacute;digo Abierto: a newsletter in Spanish about tech, AI, and the digital landscape in Mexico.
-        </p>
-
-        <ul class="writing-list">
-          <li>
-            <a href="https://codigoabiertomx.substack.com/p/el-ano-en-que-abuchearon-a-la-ia" target="_blank" rel="noopener">El a&ntilde;o en que abuchearon a la IA</a>
-            <span class="writing-date">May 2026</span>
-          </li>
-          <li>
-            <a href="https://codigoabiertomx.substack.com/p/lo-que-los-cajeros-automaticos-nos" target="_blank" rel="noopener">Lo que los cajeros autom&aacute;ticos nos ense&ntilde;an sobre la IA y el trabajo</a>
-            <span class="writing-date">Apr 2026</span>
-          </li>
-          <li>
-            <a href="https://codigoabiertomx.substack.com/p/cuando-la-ia-automatiza-el-trabajo" target="_blank" rel="noopener">Cuando la IA automatiza el trabajo</a>
-            <span class="writing-date">Feb 2026</span>
-          </li>
-        </ul>
-
-        <div class="signup-embed">
-          <iframe
-            src="https://codigoabiertomx.substack.com/embed"
-            title="Subscribe to C&oacute;digo Abierto"
-            loading="lazy"
-            width="480"
-            height="320"
-            frameborder="0"
-            scrolling="no"></iframe>
-        </div>
-        <a href="https://codigoabiertomx.substack.com/archive" target="_blank" rel="noopener" class="talk-link">&lsqb; All issues &rsqb;</a>
-      </div>
-    </section>
-
-    <!-- ==================== ABOUT ==================== -->
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading"><span class="accent">//</span> About</h2>
-        <div class="about-layout">
-          <div class="about-photo-wrap" id="photo-wrap">
-            <img src="alejandro-ai-photoshoot.jpeg" alt="Alejandro Krasovsky" class="about-photo" width="200" height="200" loading="lazy" />
-          </div>
-          <div class="about-text">
-            <p>
-              I build AI agents that run in production. I'm based in <span class="hl-cyan">Mexico City</span>,
-              with 10+ years building production software at places like
-              <span class="hl-cyan">Lawmatics</span> and <span class="hl-pink">PwC</span>.
-            </p>
-            <p>
-              Since 2025 I've been building AI agents for law firms &mdash;
-              agents that qualify leads, collect case details, book consultations,
-              and answer questions over live firm data.
-              Before that, I led mobile development for a major healthcare provider,
-              managing 12 engineers and delivering to millions of users.
-            </p>
-            <p>
-              I also write <a href="https://codigoabiertomx.substack.com/" target="_blank" rel="noopener" class="hl-pink">C&oacute;digo Abierto</a>
-              &mdash; a newsletter about tech, AI, and the digital landscape in Mexico.
-              Honest takes on what's actually happening, no hype.
-            </p>
-            <p>
-              When I'm not coding or writing, I'm probably reading about whatever
-              new tech thing caught my attention this week.
-            </p>
+      <article class="talk">
+        <img class="talk-image mxtw-2026" src="img/mxtw-2026.webp" alt="Alejandro Krasovsky speaking at Mexico Tech Week 2026" loading="lazy" />
+        <div>
+          <p class="mono">Oct 2026 · Mexico City</p>
+          <h3 lang="es">Dale una computadora a tu agente: IA que escribe y ejecuta su propio c&oacute;digo</h3>
+          <p class="venue">Mexico Tech Week 2026 &mdash; Tech Town official programme, CDMX</p>
+          <p>
+            How much freedom should an agent have to write and run code? I walked more than 50
+            attendees through sandboxing without credentials or network access, breaking the lethal
+            trifecta and deciding when an action needs approval and when undo is enough.
+          </p>
+          <div class="actions">
+            <a class="underlined" href="talks/mxtw-2026/" target="_blank" rel="noopener">View slides <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+            <a class="underlined" href="https://luma.com/mxtw-aea1518a" target="_blank" rel="noopener">Event details <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
           </div>
         </div>
+      </article>
+
+      <article class="talk" id="recording">
+        <iframe
+          class="player"
+          src="https://www.youtube-nocookie.com/embed/hG3YN_ZbNDY"
+          title="Mind the Loop: Empowering AI Agents to Reason, Decide, and Do"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+        <div>
+          <p class="mono">Dec 2025 · Mexico City</p>
+          <h3>Mind the Loop: Empowering AI Agents to Reason, Decide, and Do</h3>
+          <p class="venue">AI/IA CDMX &mdash; Casa Rafael Galv&aacute;n, Roma Norte</p>
+          <p>
+            When does a product need an agent? I covered how language models guide an agent’s
+            decisions, when a simpler approach works and how to deploy agents safely.
+          </p>
+          <div class="actions">
+            <a class="underlined" href="https://www.youtube.com/watch?v=hG3YN_ZbNDY" target="_blank" rel="noopener">Watch on YouTube <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+            <a class="underlined" href="https://www.meetup.com/ai-cdmx/events/311724519/" target="_blank" rel="noopener">Event details <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="talk">
+        <img class="talk-image" src="img/workshop.webp" alt="Alejandro Krasovsky speaking at Mexico Tech Week" loading="lazy" />
+        <div>
+          <p class="mono">Oct 2025 · Mexico City</p>
+          <h3 lang="es">&iquest;C&oacute;mo construir Agentes de IA?</h3>
+          <p class="venue">Mexico Tech Week &mdash; The Pool, CDMX</p>
+          <p>
+            In this hands-on TypeScript workshop, we built a simple AI agent and turned it into
+            working prototypes for assistants, chatbots and automated tasks.
+          </p>
+          <div class="actions">
+            <a class="underlined" href="https://luma.com/16f34tyc" target="_blank" rel="noopener">Event details <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="writing" class="dark section" aria-labelledby="writing-title">
+      <div class="wrap columns">
+        <div>
+          <h2 id="writing-title">Writing</h2>
+          <p class="section-deck">In <a href="https://codigoabiertomx.substack.com/" lang="es">Código Abierto</a>, I write in Spanish about technology, AI and the digital landscape in Mexico.</p>
+          <ul class="issues">
+            <li>
+              <a href="https://codigoabiertomx.substack.com/p/el-ano-en-que-abuchearon-a-la-ia" target="_blank" rel="noopener">
+                <span class="mono">May 2026</span>
+                <span lang="es">El a&ntilde;o en que abuchearon a la IA</span> <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://codigoabiertomx.substack.com/p/lo-que-los-cajeros-automaticos-nos" target="_blank" rel="noopener">
+                <span class="mono">Apr 2026</span>
+                <span lang="es">Lo que los cajeros autom&aacute;ticos nos ense&ntilde;an sobre la IA y el trabajo</span> <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://codigoabiertomx.substack.com/p/cuando-la-ia-automatiza-el-trabajo" target="_blank" rel="noopener">
+                <span class="mono">Feb 2026</span>
+                <span lang="es">Cuando la IA automatiza el trabajo</span> <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg>
+              </a>
+            </li>
+          </ul>
+          <a class="underlined" href="https://codigoabiertomx.substack.com/archive" target="_blank" rel="noopener">All issues <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+        </div>
+        <iframe class="subscribe" loading="lazy" src="https://codigoabiertomx.substack.com/embed"
+          title="Subscribe to Código Abierto" width="480" height="320"></iframe>
       </div>
     </section>
 
-    <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-content">
-          <h2 class="section-heading"><span class="accent">//</span> Say Hello</h2>
-          <p class="section-desc">Want to work together? Have a question? Just want to say hi?</p>
-          <p class="section-desc">To invite me to speak, send the event, the date, the audience and the format.</p>
-          <a href="mailto:alejandrok93@gmail.com" class="btn btn-primary btn-lg">&lsqb; Send Email &rsqb;</a>
-          <div class="contact-links">
-            <a href="https://github.com/alejandrok93" target="_blank" rel="noopener">&lsqb; GitHub &rsqb;</a>
-            <a href="https://linkedin.com/in/alejandrokrasovsky" target="_blank" rel="noopener">&lsqb; LinkedIn &rsqb;</a>
-            <a href="Alejandro-Krasovsky-Resume.pdf" target="_blank" rel="noopener">&lsqb; Resume &rsqb;</a>
+    <section id="about" class="section wrap columns" aria-labelledby="about-title">
+      <div class="about-copy">
+        <h2 id="about-title">About</h2>
+        <p>I’m a software engineer based in Mexico City. I’ve spent over a decade building production software at companies including Lawmatics and PwC.</p>
+        <p>Since 2025 I’ve worked on AI agents for law firms. They qualify leads, collect case details, book consultations and answer questions about live firm data.</p>
+        <p>Before that, I led a team of 12 engineers building mobile apps for a healthcare provider. Those apps reached over six million people.</p>
+        <p>When I’m away from my editor, I’m probably reading about whatever caught my attention this week or working on <a href="#writing" lang="es">Código Abierto</a>.</p>
+        <a class="underlined" href="Alejandro-Krasovsky-Resume.pdf" target="_blank" rel="noopener">View résumé <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="workshop">
+        <img src="img/workshop-audience.webp" width="1200" height="800" loading="lazy" alt="Alejandro Krasovsky answering questions at a workshop" />
+        <figcaption class="mono">Mexico Tech Week · Mexico City</figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" class="dark section" aria-labelledby="contact-title">
+      <div class="wrap columns">
+        <div>
+          <h2 id="contact-title">Say hello</h2>
+          <p class="section-deck">Have a question or a project in mind? If you’d like to invite me to speak, send the event, date, audience and format.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:alejandrok93@gmail.com" class="email">alejandrok93@gmail.com <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+          <div class="actions">
+            <a class="underlined" href="https://github.com/alejandrok93" target="_blank" rel="noopener">GitHub <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+            <a class="underlined" href="https://linkedin.com/in/alejandrokrasovsky" target="_blank" rel="noopener">LinkedIn <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
+            <a class="underlined" href="Alejandro-Krasovsky-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="arrow out" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-badges">
-          <span class="retro-badge">Best viewed at 1024x768</span>
-          <span class="retro-badge">Visitors: <span id="visitor-counter">000000</span></span>
-        </div>
-        <p class="footer-copy">&copy; 2026 Alejandro Krasovsky &mdash; Built with HTML, CSS &amp; caffeine</p>
-        <div class="footer-links">
-          <a href="https://github.com/alejandrok93" target="_blank" rel="noopener">&lsqb; GitHub &rsqb;</a>
-          <a href="https://linkedin.com/in/alejandrokrasovsky" target="_blank" rel="noopener">&lsqb; LinkedIn &rsqb;</a>
-        </div>
-      </div>
+  <footer class="dark">
+    <div class="wrap">
+      <p class="mono">© 2026 Alejandro Krasovsky</p>
+      <a class="underlined" href="#top">Back to top <svg class="arrow up" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
     </div>
   </footer>
-
-  <!-- Back to top -->
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top">&#9650; TOP</button>
-
-  <!-- Cursor trail dots -->
-  <div class="cursor-dot" id="dot-1" aria-hidden="true"></div>
-  <div class="cursor-dot" id="dot-2" aria-hidden="true"></div>
-  <div class="cursor-dot" id="dot-3" aria-hidden="true"></div>
-
-  <script>
-    /* ============================================================
-       Mobile navigation toggle
-       ============================================================ */
-    const toggle = document.getElementById('nav-toggle');
-    const links = document.getElementById('nav-links');
-    if (toggle && links) {
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', !expanded);
-        links.classList.toggle('open');
-      });
-      links.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          toggle.setAttribute('aria-expanded', 'false');
-          links.classList.remove('open');
-        });
-      });
-    }
-
-    /* ============================================================
-       Cursor trail (desktop only)
-       ============================================================ */
-    if (window.matchMedia('(pointer: fine)').matches) {
-      const dots = [
-        document.getElementById('dot-1'),
-        document.getElementById('dot-2'),
-        document.getElementById('dot-3')
-      ];
-      let mouseX = 0, mouseY = 0;
-      const positions = dots.map(() => ({ x: 0, y: 0 }));
-
-      document.addEventListener('mousemove', e => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      });
-
-      function animateDots() {
-        positions.forEach((pos, i) => {
-          const target = i === 0 ? { x: mouseX, y: mouseY } : positions[i - 1];
-          const ease = 0.2 - i * 0.04;
-          pos.x += (target.x - pos.x) * ease;
-          pos.y += (target.y - pos.y) * ease;
-          if (dots[i]) {
-            dots[i].style.left = pos.x + 'px';
-            dots[i].style.top = pos.y + 'px';
-            dots[i].style.opacity = '1';
-          }
-        });
-        requestAnimationFrame(animateDots);
-      }
-      animateDots();
-    }
-
-    /* ============================================================
-       Back to top button
-       ============================================================ */
-    const backBtn = document.getElementById('back-to-top');
-    if (backBtn) {
-      window.addEventListener('scroll', () => {
-        backBtn.classList.toggle('visible', window.scrollY > 500);
-      }, { passive: true });
-      backBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    /* ============================================================
-       Visitor counter animation
-       ============================================================ */
-    const counterEl = document.getElementById('visitor-counter');
-    if (counterEl) {
-      const target = Math.floor(Math.random() * 4000) + 8000;
-      let current = 0;
-      const step = Math.ceil(target / 60);
-      function countUp() {
-        current = Math.min(current + step, target);
-        counterEl.textContent = String(current).padStart(6, '0');
-        if (current < target) requestAnimationFrame(countUp);
-      }
-      /* Start counting when footer is visible */
-      const obs = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) { countUp(); obs.disconnect(); }
-      }, { threshold: 0.3 });
-      obs.observe(counterEl);
-    }
-
-    /* ============================================================
-       Scroll-triggered fade-in for sections
-       ============================================================ */
-    const fadeEls = document.querySelectorAll('.project-card, .about-layout, .talk-card, .contact-content');
-    const fadeObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          fadeObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    fadeEls.forEach(el => fadeObs.observe(el));
-
-    /* ============================================================
-       Photo click confetti effect
-       ============================================================ */
-    const photoWrap = document.getElementById('photo-wrap');
-    if (photoWrap) {
-      photoWrap.addEventListener('click', () => {
-        photoWrap.classList.add('clicked');
-        /* Create pixel confetti */
-        for (let i = 0; i < 20; i++) {
-          const pixel = document.createElement('span');
-          pixel.className = 'confetti-pixel';
-          const angle = (Math.PI * 2 / 20) * i;
-          const dist = 60 + Math.random() * 80;
-          pixel.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-          pixel.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-          pixel.style.background = ['#00ffff', '#ff00ff', '#39ff14', '#ffff00'][Math.floor(Math.random() * 4)];
-          photoWrap.appendChild(pixel);
-          setTimeout(() => pixel.remove(), 800);
-        }
-        setTimeout(() => photoWrap.classList.remove('clicked'), 600);
-      });
-    }
-  </script>
 </body>
 </html>
